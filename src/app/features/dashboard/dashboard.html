@@ -1,0 +1,93 @@
+<div class="dashboard-page">
+  <div class="dashboard-shell">
+    <!-- Welcome Header -->
+    <section class="dashboard-hero glass-card">
+      <div class="dashboard-hero-content">
+        <div class="dashboard-badge">Overview</div>
+        <h1>Welcome back, {{ user?.fullName || 'User' }}</h1>
+        <p>
+          Here’s a quick view of your workspace. Manage projects, track tasks,
+          and stay organized from one central dashboard.
+        </p>
+
+        <div class="dashboard-actions">
+          <a routerLink="/projects" class="btn btn-primary">
+            Go to Projects
+          </a>
+          <button class="btn btn-outline-danger" (click)="logout()">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <div class="dashboard-hero-side">
+        <div class="dashboard-mini-card glass-panel">
+          <span class="mini-card-label">Account Status</span>
+          <strong>Active</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="dashboard-stats">
+      <div class="stat-card glass-card">
+        <div class="stat-icon stat-icon-primary">👤</div>
+        <div>
+          <p class="stat-label">Full Name</p>
+          <h3>{{ user?.fullName || '—' }}</h3>
+        </div>
+      </div>
+
+      <div class="stat-card glass-card">
+        <div class="stat-icon stat-icon-secondary">✉️</div>
+        <div>
+          <p class="stat-label">Email</p>
+          <h3>{{ user?.email || '—' }}</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- Info Cards -->
+    <section class="dashboard-grid">
+      <div class="dashboard-info-card glass-card">
+        <h2>Profile Summary</h2>
+        <div class="info-list">
+          <div class="info-row">
+            <span>Full Name</span>
+            <strong>{{ user?.fullName || '—' }}</strong>
+          </div>
+          <div class="info-row">
+            <span>Email</span>
+            <strong>{{ user?.email || '—' }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-info-card glass-card">
+        <h2>Quick Actions</h2>
+        <p class="text-muted">
+          Jump into the main sections of your workspace and continue managing
+          your projects efficiently.
+        </p>
+
+        <div class="quick-actions">
+          <a routerLink="/projects" class="quick-action-btn">
+            <span>📁</span>
+            <div>
+              <strong>Projects</strong>
+              <small>View and manage your projects</small>
+            </div>
+          </a>
+
+          <button class="quick-action-btn danger-action" (click)="logout()">
+            <span>↩️</span>
+            <div>
+              <strong>Logout</strong>
+              <small>End your current session</small>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

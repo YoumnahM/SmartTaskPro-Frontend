@@ -1,0 +1,110 @@
+<div class="tasks-page">
+  <div class="tasks-shell">
+    <!-- Header -->
+    <section class="tasks-header glass-card">
+      <div class="tasks-header-content">
+        <div class="section-badge">Project Tasks</div>
+        <h1>Tasks</h1>
+        <p>Manage all tasks for project #{{ projectId }} and keep progress moving.</p>
+      </div>
+
+      <div class="tasks-header-actions">
+        <a routerLink="/projects" class="btn btn-outline-secondary">
+          Back to Projects
+        </a>
+        <a [routerLink]="['/projects', projectId, 'tasks', 'new']" class="btn btn-primary">
+          + New Task
+        </a>
+      </div>
+    </section>
+
+    @if (loading) {
+      <div class="alert tasks-alert">
+        Loading tasks...
+      </div>
+    }
+
+    @if (!loading && tasks.length === 0) {
+      <section class="tasks-empty glass-card">
+        <div class="tasks-empty-icon">✅</div>
+        <h2>No tasks found</h2>
+        <p>Create your first task for this project to get started.</p>
+        <a [routerLink]="['/projects', projectId, 'tasks', 'new']" class="btn btn-primary">
+          Create Task
+        </a>
+      </section>
+    }
+
+    @if (!loading && tasks.length > 0) {
+      <section class="tasks-grid">
+        @for (task of tasks; track task.id) {
+          <article class="task-card glass-card">
+            <div class="task-card-top">
+              <div class="task-icon">🗂️</div>
+
+              <div class="task-meta">
+                <h3 class="task-title">{{ task.title }}</h3>
+                <p class="task-description">
+                  {{ task.description || 'No description provided.' }}
+                </p>
+              </div>
+            </div>
+
+            <div class="task-info-list">
+              <div class="task-info-row">
+                <span>Status</span>
+                <strong>
+                  <span
+                    class="badge"
+                    [ngClass]="{
+                      'badge-status-todo': task.status === 'ToDo',
+                      'badge-status-progress': task.status === 'InProgress',
+                      'badge-status-done': task.status === 'Done'
+                    }"
+                  >
+                    {{ task.status }}
+                  </span>
+                </strong>
+              </div>
+
+              <div class="task-info-row">
+                <span>Priority</span>
+                <strong>{{ task.priority }}</strong>
+              </div>
+
+              <div class="task-info-row">
+                <span>Due Date</span>
+                <strong>
+                  {{ task.dueDate ? (task.dueDate | date:'mediumDate') : 'No due date' }}
+                </strong>
+              </div>
+            </div>
+
+            <div class="task-actions">
+              <button
+                class="btn btn-outline-primary btn-sm"
+                (click)="editTask(task.id)"
+              >
+                Edit
+              </button>
+
+              <button
+                class="btn btn-outline-danger btn-sm"
+                (click)="deleteTask(task.id)"
+              >
+                Delete
+              </button>
+
+              <button
+                class="btn btn-outline-dark btn-sm"
+                (click)="updateStatus(task.id, getNextStatus(task.status))"
+              >
+                Change Status
+              </button>
+            </div>
+          </article>
+        }
+      </section>
+    }
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<div class="auth-page">
+  <div class="auth-shell">
+    <div class="auth-card">
+      <!-- Left / Branding Side -->
+      <div class="auth-brand-panel">
+        <div class="brand-badge">SmartTask Pro</div>
+
+        <h1>Welcome back</h1>
+        <p>
+          Manage projects, tasks, and productivity in one clean workspace.
+        </p>
+
+        <div class="auth-feature-list">
+          <div class="auth-feature-item">
+            <span class="feature-dot"></span>
+            <span>Track projects with clarity</span>
+          </div>
+          <div class="auth-feature-item">
+            <span class="feature-dot"></span>
+            <span>Organize tasks efficiently</span>
+          </div>
+          <div class="auth-feature-item">
+            <span class="feature-dot"></span>
+            <span>Stay productive every day</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right / Form Side -->
+      <div class="auth-form-panel">
+        <div class="auth-form-header">
+          <h2>Login</h2>
+          <p class="text-muted">Enter your details to access your account</p>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="Enter your email"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input
+            type="password"
+            class="form-control"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="Enter your password"
+          />
+        </div>
+
+        <button
+          class="btn btn-primary w-100 auth-submit-btn"
+          (click)="login()"
+          [disabled]="loading"
+        >
+          {{ loading ? 'Logging in...' : 'Login' }}
+        </button>
+
+        <p class="auth-footer-text">
+          Don't have an account?
+          <a routerLink="/register">Register</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

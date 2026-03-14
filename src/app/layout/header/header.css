@@ -1,0 +1,71 @@
+.app-header {
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.menu-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.4);
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 20px;
+  color: var(--text-color);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.35);
+  padding: 8px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+}
+
+.user-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, var(--primary-color), #d4c3ff);
+}
+
+.user-name {
+  font-weight: 500;
+  color: var(--heading-color);
+}
+
+@media (max-width: 767.98px) {
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .user-chip {
+    width: 100%;
+  }
+
+  .user-meta small {
+    word-break: break-word;
+  }
+}

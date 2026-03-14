@@ -1,1 +1,435 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+@import 'ngx-toastr/toastr';
+
+/* ===========================
+   PREMIUM GLASS THEME
+=========================== */
+:root {
+  /* Typography */
+  --font-family: 'Roboto', sans-serif;
+
+  /* Main palette */
+  --bg-color: #f8f6ff;
+  --bg-gradient-1: rgba(255, 255, 255, 0.75);
+  --bg-gradient-2: rgba(243, 238, 255, 0.85);
+  --bg-gradient-3: rgba(232, 245, 255, 0.75);
+  --bg-gradient-4: rgba(255, 239, 244, 0.65);
+
+  /* Glass surfaces */
+  --container-bg-color: rgba(255, 255, 255, 0.45);
+  --card-bg-color: rgba(255, 255, 255, 0.5);
+  --sidebar-bg-color: rgba(255, 255, 255, 0.38);
+  --input-bg-color: rgba(255, 255, 255, 0.5);
+
+  /* Borders */
+  --border-color: rgba(255, 255, 255, 0.45);
+  --border-strong: rgba(255, 255, 255, 0.65);
+
+  /* Text */
+  --text-color: #2f2a3a;
+  --text-muted: #7d748f;
+  --heading-color: #211c2f;
+
+  /* Pastel accents */
+  --primary-color: #b79df2;
+  --primary-hover: #a78beb;
+  --secondary-color: #a9d7f7;
+  --accent-pink: #f6bfd6;
+  --accent-peach: #ffd8c2;
+  --accent-mint: #c9f1df;
+  --accent-lilac: #ddd1ff;
+
+  /* Status */
+  --success-color: #7bc9a7;
+  --danger-color: #ef9aa8;
+  --warning-color: #f3c98b;
+
+  /* Shadows */
+  --shadow-soft: 0 10px 30px rgba(126, 102, 168, 0.10);
+  --shadow-medium: 0 12px 40px rgba(126, 102, 168, 0.14);
+  --shadow-hover: 0 18px 44px rgba(126, 102, 168, 0.18);
+
+  /* Radius */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* Blur */
+  --blur: blur(18px);
+
+  /* Transition */
+  --transition: all 0.25s ease;
+}
+
+/* ===========================
+   GLOBAL
+=========================== */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--text-color);
+  font-family: var(--font-family);
+  background:
+    radial-gradient(circle at top left, var(--bg-gradient-2), transparent 35%),
+    radial-gradient(circle at top right, var(--bg-gradient-3), transparent 30%),
+    radial-gradient(circle at bottom left, var(--bg-gradient-4), transparent 30%),
+    linear-gradient(135deg, #fcfbff 0%, #f7f4ff 45%, #f4f9ff 100%);
+  background-attachment: fixed;
+}
+
+/* soft floating background glow */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  border-radius: 999px;
+  filter: blur(70px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+body::before {
+  width: 280px;
+  height: 280px;
+  top: 60px;
+  left: 60px;
+  background: rgba(221, 209, 255, 0.8);
+}
+
+body::after {
+  width: 320px;
+  height: 320px;
+  right: 40px;
+  bottom: 40px;
+  background: rgba(169, 215, 247, 0.55);
+}
+
+/* ===========================
+   LAYOUT HELPERS
+=========================== */
+.app-container {
+  min-height: 100vh;
+  padding: 32px;
+}
+
+.page-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-container {
+  background: var(--container-bg-color);
+  border: 1px solid var(--border-color);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow: var(--shadow-soft);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+}
+
+/* ===========================
+   GLASS SURFACES
+=========================== */
+.glass-card,
+.card {
+  background: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow: var(--shadow-soft);
+  border-radius: var(--radius-lg);
+  transition: var(--transition);
+}
+
+.glass-card:hover,
+.card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.34);
+  border: 1px solid var(--border-color);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border-radius: var(--radius-lg);
+}
+
+/* ===========================
+   TYPOGRAPHY
+=========================== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  color: var(--heading-color);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+}
+
+p {
+  line-height: 1.6;
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+.btn {
+  border-radius: 14px;
+  font-weight: 500;
+  padding: 0.7rem 1.1rem;
+  transition: var(--transition);
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), #cbb9ff);
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: linear-gradient(135deg, var(--primary-hover), #b9a0ff);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(183, 157, 242, 0.28);
+}
+
+.btn-outline-secondary {
+  background: rgba(255, 255, 255, 0.42);
+  color: var(--text-color);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+}
+
+.btn-outline-secondary:hover {
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--heading-color);
+}
+
+.btn-outline-primary {
+  background: rgba(183, 157, 242, 0.10);
+  color: #7f63c7;
+  border: 1px solid rgba(183, 157, 242, 0.28);
+}
+
+.btn-outline-primary:hover {
+  background: rgba(183, 157, 242, 0.18);
+  color: #6f55b6;
+}
+
+.btn-outline-danger {
+  background: rgba(239, 154, 168, 0.10);
+  color: #c36b79;
+  border: 1px solid rgba(239, 154, 168, 0.26);
+}
+
+.btn-outline-danger:hover {
+  background: rgba(239, 154, 168, 0.18);
+  color: #b85c6d;
+}
+
+.btn-outline-dark {
+  background: rgba(169, 215, 247, 0.12);
+  color: #547d9a;
+  border: 1px solid rgba(169, 215, 247, 0.3);
+}
+
+.btn-outline-dark:hover {
+  background: rgba(169, 215, 247, 0.2);
+  color: #476f8d;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #9ad8bd, var(--success-color));
+  border: none;
+  color: white;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #f7b1bc, var(--danger-color));
+  border: none;
+  color: white;
+}
+
+/* ===========================
+   CARDS
+=========================== */
+.card {
+  overflow: hidden;
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+.card-title {
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+.card-text {
+  color: var(--text-muted);
+}
+
+/* ===========================
+   FORMS
+=========================== */
+.form-label {
+  color: var(--heading-color);
+  font-weight: 500;
+  margin-bottom: 0.45rem;
+}
+
+.form-control,
+.form-select,
+textarea {
+  background: var(--input-bg-color);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  color: var(--text-color);
+  padding: 0.85rem 1rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+
+.form-control::placeholder,
+textarea::placeholder {
+  color: #a39ab5;
+}
+
+.form-control:focus,
+.form-select:focus,
+textarea:focus {
+  background: rgba(255, 255, 255, 0.68);
+  border-color: rgba(183, 157, 242, 0.7);
+  box-shadow: 0 0 0 4px rgba(183, 157, 242, 0.12);
+  color: var(--text-color);
+}
+
+/* ===========================
+   BADGES
+=========================== */
+.badge {
+  border-radius: 999px;
+  padding: 0.5em 0.8em;
+  font-weight: 500;
+}
+
+.badge-status-todo {
+  background: rgba(221, 209, 255, 0.55);
+  color: #6c57ac;
+}
+
+.badge-status-progress {
+  background: rgba(169, 215, 247, 0.5);
+  color: #4d7898;
+}
+
+.badge-status-done {
+  background: rgba(201, 241, 223, 0.72);
+  color: #4d8b6d;
+}
+
+/* ===========================
+   ALERTS
+=========================== */
+.alert {
+  border: 1px solid var(--border-color);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--text-color);
+}
+
+/* ===========================
+   TABLES
+=========================== */
+.table {
+  --bs-table-bg: transparent;
+}
+
+.table thead {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.table > :not(caption) > * > * {
+  background: transparent;
+  border-bottom-color: rgba(255, 255, 255, 0.32);
+  color: var(--text-color);
+}
+
+/* ===========================
+   NAV / SIDEBAR PREP
+=========================== */
+.sidebar-glass {
+  background: var(--sidebar-bg-color);
+  border: 1px solid var(--border-color);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  box-shadow: var(--shadow-medium);
+  border-radius: var(--radius-xl);
+}
+
+/* ===========================
+   TOASTR TWEAKS
+=========================== */
+.toast-container .ngx-toastr {
+  border-radius: 16px !important;
+  box-shadow: var(--shadow-medium) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ===========================
+   UTILITIES
+=========================== */
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+.shadow-premium {
+  box-shadow: var(--shadow-medium);
+}
+
+.rounded-soft {
+  border-radius: var(--radius-lg);
+}
+
+.rounded-xl {
+  border-radius: var(--radius-xl);
+}
+
+.border-glass {
+  border: 1px solid var(--border-color);
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}

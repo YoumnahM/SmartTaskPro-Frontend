@@ -1,0 +1,24 @@
+<header class="glass-panel app-header">
+  <div class="header-left">
+    <button class="menu-btn d-lg-none" (click)="menuToggle.emit()">
+      ☰
+    </button>
+
+    <div>
+      <h2 class="mb-0">{{ title }}</h2>
+      <small class="text-muted">Welcome back{{ user?.fullName ? ', ' + user?.fullName : '' }}</small>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <div class="user-chip">
+      <div class="user-avatar">
+        {{ user?.fullName?.charAt(0) || 'U' }}
+      </div>
+      <div class="user-meta">
+        <div class="user-name">{{ user?.fullName || 'User' }}</div>
+        <small class="text-muted">{{ user?.email || '' }}</small>
+      </div>
+    </div>
+  </div>
+</header>

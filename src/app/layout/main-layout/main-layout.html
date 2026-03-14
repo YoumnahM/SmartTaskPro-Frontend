@@ -1,0 +1,19 @@
+<div class="app-shell">
+  <app-sidebar
+    [isOpen]="isSidebarOpen"
+    (closeSidebar)="closeSidebar()"
+  ></app-sidebar>
+
+  <div class="main-content">
+    <app-header
+      [title]="pageTitle"
+      (menuToggle)="toggleSidebar()"
+    ></app-header>
+
+    <main class="page-content page-container">
+      <router-outlet></router-outlet>
+    </main>
+
+    <app-footer></app-footer>
+  </div>
+</div>

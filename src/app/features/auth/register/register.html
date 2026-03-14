@@ -1,0 +1,89 @@
+<div class="auth-page">
+  <div class="auth-shell">
+    <div class="auth-card auth-card-register">
+      <!-- Left / Branding Side -->
+      <div class="auth-brand-panel">
+        <div class="brand-badge">SmartTask Pro</div>
+
+        <h1>Create your account</h1>
+        <p>
+          Start managing projects, tracking tasks, and organizing your workflow
+          with a modern productivity space.
+        </p>
+
+        <div class="auth-feature-list">
+          <div class="auth-feature-item">
+            <span class="feature-dot"></span>
+            <span>Create and manage projects easily</span>
+          </div>
+          <div class="auth-feature-item">
+            <span class="feature-dot"></span>
+            <span>Track progress with structured tasks</span>
+          </div>
+          <div class="auth-feature-item">
+            <span class="feature-dot"></span>
+            <span>Work smarter with a clean dashboard</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right / Form Side -->
+      <div class="auth-form-panel">
+        <div class="auth-form-header">
+          <h2>Register</h2>
+          <p class="text-muted">Fill in your details to create a new account</p>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Full Name</label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="fullName"
+            name="fullName"
+            placeholder="Enter your full name"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="Enter your email"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input
+            type="password"
+            class="form-control"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="Create a password"
+          />
+        </div>
+<!-- 
+        <div *ngIf="errorMessage" class="alert mb-3">
+          {{ errorMessage }}
+        </div> -->
+
+        <button
+          class="btn btn-success w-100 auth-submit-btn"
+          (click)="register()"
+          [disabled]="loading"
+        >
+          {{ loading ? 'Creating account...' : 'Register' }}
+        </button>
+
+        <p class="auth-footer-text">
+          Already have an account?
+          <a routerLink="/login">Login</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

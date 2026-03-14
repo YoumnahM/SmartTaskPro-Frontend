@@ -1,0 +1,61 @@
+<div class="sidebar-backdrop" *ngIf="isOpen" (click)="closeSidebar.emit()"></div>
+
+<aside class="sidebar-glass sidebar" [class.sidebar-open]="isOpen">
+  <div class="sidebar-top">
+    <div class="brand">
+      <div class="brand-badge">S</div>
+      <div>
+        <h4 class="mb-0">SmartTaskPro</h4>
+        <small class="text-muted">Workspace</small>
+      </div>
+    </div>
+
+    <button class="sidebar-close d-lg-none" (click)="closeSidebar.emit()">
+      ✕
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a
+      routerLink="/dashboard"
+      routerLinkActive="active-link"
+      class="nav-item"
+      (click)="onNavigate()"
+    >
+      Dashboard
+    </a>
+
+    <a
+      routerLink="/projects"
+      routerLinkActive="active-link"
+      class="nav-item"
+      (click)="onNavigate()"
+    >
+      Projects
+    </a>
+
+    <a
+      routerLink="/projects"
+      routerLinkActive="active-link"
+      class="nav-item"
+      (click)="onNavigate()"
+    >
+      Tasks
+    </a>
+
+    <a
+      routerLink="/dashboard"
+      routerLinkActive="active-link"
+      class="nav-item"
+      (click)="onNavigate()"
+    >
+      Users
+    </a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <button class="btn btn-outline-danger w-100" (click)="logout()">
+      Logout
+    </button>
+  </div>
+</aside>

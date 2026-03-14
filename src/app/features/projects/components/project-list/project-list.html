@@ -1,0 +1,82 @@
+<div class="projects-page">
+  <div class="projects-shell">
+    <!-- Header -->
+    <section class="projects-header glass-card">
+      <div class="projects-header-content">
+        <div class="section-badge">Workspace</div>
+        <h1>Projects</h1>
+        <p>Manage all your projects, review details, and jump into tasks quickly.</p>
+      </div>
+
+      <div class="projects-header-actions">
+        <a routerLink="/projects/new" class="btn btn-primary projects-create-btn">
+          + New Project
+        </a>
+      </div>
+    </section>
+
+    @if (loading) {
+      <div class="alert projects-alert">
+        Loading projects...
+      </div>
+    }
+
+    @if (!loading && projects.length === 0) {
+      <section class="projects-empty glass-card">
+        <div class="projects-empty-icon">📁</div>
+        <h2>No projects found</h2>
+        <p>Create your first project to start organizing your work.</p>
+        <a routerLink="/projects/new" class="btn btn-primary">
+          Create Project
+        </a>
+      </section>
+    }
+
+    @if (!loading && projects.length > 0) {
+      <section class="projects-grid">
+        @for (project of projects; track project.id) {
+          <article class="project-card glass-card">
+            <div class="project-card-top">
+              <div class="project-icon">📂</div>
+
+              <div class="project-meta">
+                <h3 class="project-title">{{ project.name }}</h3>
+                <p class="project-description">
+                  {{ project.description || 'No description provided.' }}
+                </p>
+              </div>
+            </div>
+
+            <div class="project-info-row">
+              <span>Created</span>
+              <strong>{{ project.createdAt | date:'medium' }}</strong>
+            </div>
+
+            <div class="project-actions">
+              <button
+                class="btn btn-outline-primary btn-sm"
+                (click)="editProject(project.id)"
+              >
+                Edit
+              </button>
+
+              <button
+                class="btn btn-outline-danger btn-sm"
+                (click)="deleteProject(project.id)"
+              >
+                Delete
+              </button>
+
+              <button
+                class="btn btn-outline-dark btn-sm"
+                (click)="openTasks(project.id)"
+              >
+                View Tasks
+              </button>
+            </div>
+          </article>
+        }
+      </section>
+    }
+  </div>
+</div>

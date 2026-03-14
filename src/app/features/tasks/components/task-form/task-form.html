@@ -1,0 +1,105 @@
+<div class="task-form-page">
+  <div class="task-form-shell">
+    <section class="task-form-card glass-card">
+      <div class="task-form-header">
+        <div>
+          <div class="section-badge">Task Workspace</div>
+          <h1>{{ isEditMode ? 'Edit Task' : 'Create Task' }}</h1>
+          <p>
+            {{
+            isEditMode
+            ? 'Update task details, status, priority, and assignment information.'
+            : 'Create a new task and organize the work for this project.'
+            }}
+          </p>
+        </div>
+
+        <a [routerLink]="['/projects', projectId, 'tasks']" class="btn btn-outline-secondary back-btn">
+          Back
+        </a>
+      </div>
+
+      <div class="task-form-body">
+        <div class="form-section glass-panel">
+          <div class="form-section-header">
+            <h2>Task Details</h2>
+            <p class="text-muted mb-0">
+              Add the main information for this task.
+            </p>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control" [(ngModel)]="title" name="title" placeholder="Enter task title" />
+          </div>
+
+          <div class="mb-0">
+            <label class="form-label">Description</label>
+            <textarea class="form-control task-textarea" rows="5" [(ngModel)]="description" name="description"
+              placeholder="Enter task description"></textarea>
+          </div>
+        </div>
+
+        <div class="form-section glass-panel">
+          <div class="form-section-header">
+            <h2>Task Settings</h2>
+            <p class="text-muted mb-0">
+              Configure status, priority, due date, and assignment.
+            </p>
+          </div>
+
+          <div class="row">
+            <div class="col-12 col-md-6 mb-3">
+              <label class="form-label">Status</label>
+              <select class="form-select" [(ngModel)]="status" name="status">
+                @for (item of statuses; track item) {
+                <option [value]="item">{{ item }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="col-12 col-md-6 mb-3">
+              <label class="form-label">Priority</label>
+              <select class="form-select" [(ngModel)]="priority" name="priority">
+                @for (item of priorities; track item) {
+                <option [value]="item">{{ item }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="col-12 col-md-6 mb-3">
+              <label class="form-label">Due Date</label>
+              <input type="date" class="form-control" [(ngModel)]="dueDate" name="dueDate" />
+            </div>
+
+            <div class="col-12 col-md-6 mb-3">
+              <label class="form-label">Project Id</label>
+              <input type="number" class="form-control" [(ngModel)]="projectId" name="projectId"
+                [readonly]="!isEditMode && projectId > 0" />
+            </div>
+
+            <div class="col-12 mb-0">
+              <label class="form-label">Assigned User Id</label>
+              <input type="number" class="form-control" [(ngModel)]="assignedUserId" name="assignedUserId"
+                placeholder="Optional" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a [routerLink]="['/projects', projectId, 'tasks']" class="btn btn-outline-secondary action-btn-secondary">
+            Cancel
+          </a>
+
+          <button class="btn btn-primary action-btn-primary" (click)="submit()" [disabled]="loading">
+            {{
+            loading
+            ? 'Saving...'
+            : (isEditMode ? 'Update Task' : 'Create Task')
+            }}
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
